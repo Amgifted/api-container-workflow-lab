@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    image: api-container-workflow-lab:latest
+    container_name: api-container-workflow-lab
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      DATABASE_PATH: /data/tasks.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - tasks-data:/data
+    restart: unless-stopped
+
+volumes:
+  tasks-data:
